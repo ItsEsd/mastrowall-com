@@ -893,7 +893,7 @@ $("document").ready(function () {
                 if ($("#previewst").length) {$("#previewst").remove();}
 
 
-                const previewst = `<div style="width:220px;padding:10px;"><img src='`+imageUrl+`' style="width:200px;" id="previewst"/><button style="margin-top:5px;font-size:14px;padding:4px 6px;color:red;background:white;cursor:pointer;width:200px;border-radius:5px;display:inline-block;" onclick='document.getElementById("qstimg").value = "null";$("#previewst").remove();$(this).remove();'>Remove</button></div>`;
+                const previewst = `<div style="width:220px;padding:10px;" class="previewst"><img src='`+imageUrl+`' style="width:200px;" id="previewst"/><button style="margin-top:5px;font-size:14px;padding:4px 6px;color:red;background:white;cursor:pointer;width:200px;border-radius:5px;display:inline-block;" onclick='document.getElementById("qstimg").value = "null";$("#previewst").remove();$(this).remove();'>Remove</button></div>`;
 
                   $(previewst).insertAfter('#conq');
 
@@ -905,6 +905,9 @@ $("document").ready(function () {
               const previewst = `<p style="color:red;width:100%;"  id="previewst">Error uploading image</p>`;
               $(previewst).insertAfter('#conq');
               console.error("Error uploading image:", error);
+              setTimeout(() => {
+                $("#previewst").remove();
+              }, 10000);
             }
           }
 
@@ -938,7 +941,7 @@ $("document").ready(function () {
               if (result.success) {
                 var imageUrl = result.url;
                 if ($("#previewop").length) {$("#previewop").remove();}
-                const previewop = `<div style="width:220px;padding:10px;"><img src='`+imageUrl+`' style="width:200px;margin-top:20px;" id="previewop"/><button style="margin-top:5px;font-size:14px;padding:4px 6px;color:red;background:white;cursor:pointer;width:200px;border-radius:5px;display:inline-block;" onclick='document.getElementById("opimg").value = "null";$("#previewop").remove();$(this).remove(); for (var k = 0; k <= 3; k++) { document.getElementsByClassName("optionss")[k].required = true; document.getElementsByClassName("optionss")[k].value = ""; }'>Remove</button></div>`;
+                const previewop = `<div style="width:220px;padding:10px;" class="previewop"><img src='`+imageUrl+`' style="width:200px;margin-top:20px;" id="previewop"/><button style="margin-top:5px;font-size:14px;padding:4px 6px;color:red;background:white;cursor:pointer;width:200px;border-radius:5px;display:inline-block;" onclick='document.getElementById("opimg").value = "null";$("#previewop").remove();$(this).remove(); for (var k = 0; k <= 3; k++) { document.getElementsByClassName("optionss")[k].required = true; document.getElementsByClassName("optionss")[k].value = ""; }'>Remove</button></div>`;
                 $(previewop).insertAfter('#opsimg');
                 imageUrl = "https://api.mastrowall.in/_img/v/"+btoa(imageUrl);
                 document.getElementById("opimg").value = imageUrl;
@@ -950,6 +953,9 @@ $("document").ready(function () {
               const previewop = `<p style="color:#f75252;width:100%;"  id="previewop">Error uploading image</p>`;
                 $(previewop).insertAfter('#opsimg');
               console.error("Error uploading image:", error);
+             setTimeout(() => {
+          $("#previewop").remove();
+        }, 10000);
             }
           }
   });

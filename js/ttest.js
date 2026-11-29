@@ -394,7 +394,9 @@ quesfrm.addEventListener("submit", (event) => {
   previewqset();
 });
 function ctrlqs(e) {
-  $("#previewst, #previewop").remove();
+  if ($("#previewst, #previewop, .previewst, .previewop").length) {
+    $("#previewst, #previewop, .previewst, .previewop").remove();
+  }
   var re = e.result;
   if (re === "Value updated successfully!") {
     document.getElementById("qupdated").style.display = "block";
