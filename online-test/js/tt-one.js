@@ -564,7 +564,7 @@ function submitans() {
   var jsonans = $("#jsonqnst").val();
   var url1 = "https://script.google.com/macros/s/";
   var url2 =
-    "AKfycbzNte2v3M3hXMJOgdLj-Rp18rrnGHSXcPHnSEj_xvEiPVCj3OiZ0tn0ma-F6ZFbkxqG";
+    "AKfycbwkVPXOg9B_BV8HW03T5rhhtEZRPAxkSkRzgoovWxFTJcI0S-d4KrnNjCTyhNpixTk";
   var url =
     url1 +
     url2 +
