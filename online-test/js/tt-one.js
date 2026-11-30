@@ -418,46 +418,103 @@ $(function () {
 });
 
 exptwo.addEventListener("submit", (event) => {
-  var enid = $("#chenid").val();
+  event.preventDefault();
+
+  var enid = String($("#chenid").val()).trim();
 
   console.log(exmprecon);
 
   document.getElementById("loader-vq").style.display = "none";
+
   var timedurmili = exmprecon.TDurMili;
   document.getElementById("tmili").value = timedurmili;
-  var stustring = JSON.parse(JSON.stringify(exmprecon.EnrolledStuFinal));
+
+  var stustring = String(exmprecon.EnrolledStuFinal || "");
   var sstring = stustring.split(",");
   var lenstr = sstring.length;
 
-  for (var k = 0; k < lenstr; k++) {
-    if (enid == JSON.parse(sstring[k])) {
+  for (var k = 0; k + 2 < lenstr; k += 3) {
+    var studentName = sstring[k].trim().replace(/^["']+|["']+$/g, "");
+    var studentEmail = sstring[k + 1].trim().replace(/^["']+|["']+$/g, "");
+    var studentEnid = sstring[k + 2].trim().replace(/^["']+|["']+$/g, "");
+
+    if (enid === studentEnid) {
       document.getElementById("stuinfo").style.display = "block";
       document.getElementById("flsback").style.display = "none";
+
       document.body.style.backgroundImage = "linear-gradient(0deg,white,white)";
+
       document.body.style.backgroundSize = "100% 100%";
+
       document.getElementById("stubio").innerHTML =
         "<div style='text-align:left;'>" +
         "<p style='font-size:20px;'>Name: <span style='font-size:24px;font-style: italic;'>" +
-        JSON.parse(sstring[k - 2]) +
+        studentName +
         "</span></p>" +
         "<p style='font-size:20px;'>Registered Email: <span style='font-size:24px;font-style: italic;' id='tstursmid'>" +
-        JSON.parse(sstring[k - 1]) +
+        studentEmail +
         "</span></p></div>";
 
-      document.getElementById("enrname").innerHTML =
-        "Name: " + JSON.parse(sstring[k - 2]);
+      document.getElementById("enrname").innerHTML = "Name: " + studentName;
+
       document.getElementById("enrmail").innerHTML =
         "<span style='font-size:14px;'>" +
         exmprecon.ExamTitle +
         " - " +
         exmprecon.ExamDescp +
         "</span>";
+
       document.getElementById("expdash").style.display = "none";
 
       //setTimeout(function(){ alert("Hello"); }, timedurmili); tstursmid
+
+      return;
     }
   }
+
+  console.log("Enrollment ID not found:", enid);
 });
+
+// exptwo.addEventListener("submit", (event) => {
+//   var enid = $("#chenid").val();
+
+//   console.log(exmprecon);
+
+//   document.getElementById("loader-vq").style.display = "none";
+//   var timedurmili = exmprecon.TDurMili;
+//   document.getElementById("tmili").value = timedurmili;
+//   var stustring = JSON.parse(JSON.stringify(exmprecon.EnrolledStuFinal));
+//   var sstring = stustring.split(",");
+//   var lenstr = sstring.length;
+
+//   for (var k = 0; k < lenstr; k++) {
+//     if (enid == JSON.parse(sstring[k])) {
+//       document.getElementById("stuinfo").style.display = "block";
+//       document.getElementById("flsback").style.display = "none";
+//       document.body.style.backgroundImage = "linear-gradient(0deg,white,white)";
+//       document.body.style.backgroundSize = "100% 100%";
+//       document.getElementById("stubio").innerHTML =
+//         "<div style='text-align:left;'>" +
+//         "<p style='font-size:20px;'>Name: <span style='font-size:24px;font-style: italic;'>" +
+//         JSON.parse(sstring[k - 2]) +
+//         "</span></p>" +
+//         "<p style='font-size:20px;'>Registered Email: <span style='font-size:24px;font-style: italic;' id='tstursmid'>" +
+//         JSON.parse(sstring[k - 1]) +
+//         "</span></p></div>";
+
+//       document.getElementById("enrname").innerHTML =
+//         "Name: " + JSON.parse(sstring[k - 2]);
+//       document.getElementById("enrmail").innerHTML =
+//         "<span style='font-size:14px;'>" +
+//         exmprecon.ExamTitle +
+//         " - " +
+//         exmprecon.ExamDescp +
+//         "</span>";
+//       document.getElementById("expdash").style.display = "none";
+
+//     }
+//   }
+// });
 
 var h1 = document.getElementById("timer"),
   seconds = 0,
