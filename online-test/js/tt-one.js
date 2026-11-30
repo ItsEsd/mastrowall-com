@@ -430,7 +430,7 @@ exptwo.addEventListener("submit", (event) => {
   var lenstr = sstring.length;
 
   for (var k = 0; k < lenstr; k++) {
-    if (enid == JSON.parse(sstring[k])) {
+    if (enid == sstring[k]) {
       document.getElementById("stuinfo").style.display = "block";
       document.getElementById("flsback").style.display = "none";
       document.body.style.backgroundImage = "linear-gradient(0deg,white,white)";
