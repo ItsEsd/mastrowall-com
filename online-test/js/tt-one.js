@@ -466,8 +466,6 @@ exptwo.addEventListener("submit", (event) => {
 
       document.getElementById("expdash").style.display = "none";
 
-      //setTimeout(function(){ alert("Hello"); }, timedurmili); tstursmid
-
       return;
     }
   }
@@ -488,7 +486,7 @@ exptwo.addEventListener("submit", (event) => {
 //   var lenstr = sstring.length;
 
 //   for (var k = 0; k < lenstr; k++) {
-//     if (enid == JSON.parse(sstring[k])) {
+//     if (enid == sstring[k]) {
 //       document.getElementById("stuinfo").style.display = "block";
 //       document.getElementById("flsback").style.display = "none";
 //       document.body.style.backgroundImage = "linear-gradient(0deg,white,white)";
@@ -512,6 +510,7 @@ exptwo.addEventListener("submit", (event) => {
 //         "</span>";
 //       document.getElementById("expdash").style.display = "none";
 
+//       //setTimeout(function(){ alert("Hello"); }, timedurmili); tstursmid
 //     }
 //   }
 // });
@@ -555,40 +554,98 @@ function timer() {
 function showTimeleft() {
   document.getElementById("timer").style.display = "block";
 }
+
 function submitans() {
   $("#qnstfrm").submit();
-  var mid = document.querySelector("#tstursmid").textContent;
-  var exid = $("#chexid").val();
-  var expass = JSON.stringify($("#chpass").val());
-  var enid = JSON.stringify($("#chenid").val());
+  var mid = document.querySelector("#tstursmid").textContent.trim();
+
+  var exid = $("#chexid").val().trim();
+
+  // Do not use JSON.stringify for simple strings
+  var expass = $("#chpass").val().trim();
+  var enid = $("#chenid").val().trim();
+
   var jsonans = $("#jsonqnst").val();
-  var url1 = "https://script.google.com/macros/s/";
-  var url2 =
-    "AKfycbwkVPXOg9B_BV8HW03T5rhhtEZRPAxkSkRzgoovWxFTJcI0S-d4KrnNjCTyhNpixTk";
+
   var url =
-    url1 +
-    url2 +
-    "/exec" +
-    "?callback=ctrlqus&chexid=" +
-    exid +
-    "&chpass=" +
-    expass +
-    "&chenid=" +
-    enid +
-    "&jsonqnst=" +
-    jsonans +
-    "&mid=" +
-    mid +
-    "&action=initans";
+    "https://script.google.com/macros/s/" +
+    "AKfycbyVHUQRA06TUYq-9o8sWn8OB0kFzXN0TL1SD_x7x_rdXZSJfPz3YmK7_eg2Qu2gFYvi" +
+    "/exec?callback=ctrlqus";
+
+  console.log("Exam ID:", exid);
+  console.log("Password:", expass);
+  console.log("Enrollment ID:", enid);
+  console.log("MID:", mid);
+
+  // Verify that chenid contains only the selected enrollment ID
+  if (!exid || !expass || !enid || !mid) {
+    console.error("Missing required parameters");
+    return;
+  }
 
   var request = jQuery.ajax({
     crossDomain: true,
     url: url,
     method: "GET",
     dataType: "jsonp",
+
+    data: {
+      callback: "ctrlqus",
+      abcspanMOpqAMRITcorpDomainHeader: window.location.hostname,
+      chexid: exid,
+      chpass: expass,
+      chenid: enid,
+      jsonqnst: jsonans,
+      mid: mid,
+      action: "initans",
+    },
+
+    success: function (response) {
+      console.log("Apps Script response:", response);
+    },
+
+    error: function (xhr, status, error) {
+      console.error("AJAX Error:", status, error);
+    },
   });
+
   document.getElementById("textcomp").style.display = "block";
 }
+
+// function submitans() {
+//   $("#qnstfrm").submit();
+//   var mid = document.querySelector("#tstursmid").textContent;
+//   var exid = $("#chexid").val();
+//   var expass = JSON.stringify($("#chpass").val());
+//   var enid = JSON.stringify($("#chenid").val());
+//   var jsonans = $("#jsonqnst").val();
+//   var url1 = "https://script.google.com/macros/s/";
+//   var url2 =
+//     "AKfycbwDjlst4vA_s_6dYk1M7danVbciALIS7-Ah4WBOJQuaV8HAFai1U7kXm5E2mJZEwB1_";
+//   var url =
+//     url1 +
+//     url2 +
+//     "/exec" +
+//     "?callback=ctrlqus&chexid=" +
+//     exid +
+//     "&chpass=" +
+//     expass +
+//     "&chenid=" +
+//     enid +
+//     "&jsonqnst=" +
+//     jsonans +
+//     "&mid=" +
+//     mid +
+//     "&action=initans";
+
+//   var request = jQuery.ajax({
+//     crossDomain: true,
+//     url: url,
+//     method: "GET",
+//     dataType: "jsonp",
+//   });
+//   document.getElementById("textcomp").style.display = "block";
+// }
 
 function ctrlqus() {
   document.getElementById("textcomp").style.display = "none";

@@ -381,6 +381,6 @@ function getCookie() {
   }
   return false;
 }
-if (getCookie() === false) {
-  window.open("https://mastrowall.com/", "_self");
-}
+// if (getCookie() === false) {
+//   window.open("https://mastrowall.com/", "_self");
+// }
